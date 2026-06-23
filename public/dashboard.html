@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Disease Predictor</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <h1 class="logo">Medi<span>Check</span></h1>
+        <div class="nav-right">
+            <span id="welcome-msg" class="welcome-text">Welcome, User</span>
+            <button id="logout-btn" class="secondary-btn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="dashboard-banner">
+            <div class="banner-content">
+                <h2>Symptom Analyzer</h2>
+                <p>Enter your symptoms to predict possible diseases.</p>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <div class="search-header">
+                <div>
+                    <span class="search-label">Step 1</span>
+                    <h3 class="search-title">Describe your symptoms clearly</h3>
+                    <p class="search-note">Use Bengali or English keywords like জ্বর, কাশি, মাথা ব্যথা বা ডায়রিয়া। আমাদের সিস্টেম দ্রুত মিল খুঁজে আনবে।</p>
+                </div>
+                <span class="search-badge">Fast symptom matching</span>
+            </div>
+            <form id="search-form" class="search-form">
+                <input type="text" id="symptoms-input" placeholder="উদাহরণ: জ্বর, গলা ব্যথা, সর্দি..." required autocomplete="off">
+                <button type="submit" class="primary-btn">Analyze</button>
+            </form>
+            <div class="symptom-samples" id="symptom-samples">
+                <button type="button" class="sample-chip">জ্বর</button>
+                <button type="button" class="sample-chip">কাশি</button>
+                <button type="button" class="sample-chip">গলা ব্যথা</button>
+                <button type="button" class="sample-chip">ডায়রিয়া</button>
+            </div>
+        </section>
+
+        <section id="features-section" class="features-section">
+            <div class="features-grid" id="features-grid">
+                <!-- Feature cards injected here -->
+            </div>
+
+            <div class="search-history-card" id="search-history-card">
+                <h3>Recent Searches</h3>
+                <ul id="recent-searches-list">
+                    <li>No search history yet. Try analyzing symptoms to get started.</li>
+                </ul>
+            </div>
+
+            <div class="ai-summary-card hidden" id="ai-summary-card">
+                <div class="summary-header">
+                    <h3>AI Insights</h3>
+                    <p id="ai-summary-text">A quick summary of your symptom analysis will appear here.</p>
+                </div>
+                <div class="ai-prediction-card">
+                    <h4 id="ai-prediction-title">Most likely disease</h4>
+                    <p id="ai-prediction-name">N/A</p>
+                    <p id="ai-prediction-note" class="prediction-note">Enter more symptoms for a stronger prediction.</p>
+                </div>
+                <div class="ai-stat-grid">
+                    <div class="ai-stat-card">
+                        <span id="ai-confidence" class="ai-stat-number">0%</span>
+                        <p>Confidence</p>
+                    </div>
+                    <div class="ai-stat-card">
+                        <span id="ai-top-count" class="ai-stat-number">0</span>
+                        <p>Top Matches</p>
+                    </div>
+                </div>
+                <div class="ai-suggestions" id="ai-suggestions"></div>
+            </div>
+        </section>
+
+        <section id="results-section" class="results-section hidden">
+            <h3>Prediction Results</h3>
+            <div id="results-container" class="results-grid">
+                <!-- Results injected here -->
+            </div>
+            <p id="no-results" class="hidden">No matches found for the given symptoms. Please try different keywords.</p>
+        </section>
+        
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing symptoms against database...</p>
+        </div>
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
